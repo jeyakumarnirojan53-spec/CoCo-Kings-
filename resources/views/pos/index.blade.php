@@ -113,35 +113,53 @@
 </div>
 
 <!-- Quick Customer Modal -->
+
 <div class="modal" id="quick-customer-modal">
     <div class="modal-box">
         <div class="modal-header">
             <h3>Quick Add Customer</h3>
             <button class="close-btn" onclick="closeModal('quick-customer-modal')">&times;</button>
         </div>
+
         <form id="quick-customer-form" onsubmit="saveQuickCustomer(event)">
             @csrf
+
             <div class="f-group">
                 <label>Customer Name *</label>
                 <input name="name" required placeholder="Full Name">
             </div>
+
             <div class="two-col">
                 <div class="f-group">
                     <label>Phone Number *</label>
                     <input name="phone" required placeholder="07X XXXXXXX">
                 </div>
+
                 <div class="f-group">
                     <label>NIC Number</label>
                     <input name="nic" placeholder="e.g. 199012345678">
                 </div>
             </div>
+
             <div class="f-group">
                 <label>Address</label>
                 <input name="address" placeholder="City or Street">
             </div>
+
+            <div class="f-group">
+                <label>Status *</label>
+                <select name="status" required>
+                    <option value="active" selected>Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
             <div class="row" style="margin-top:16px;">
                 <button type="submit" class="btn btn-gold">Save & Select</button>
-                <button type="button" class="btn btn-ghost" onclick="closeModal('quick-customer-modal')">Cancel</button>
+                <button type="button" class="btn btn-ghost"
+                    onclick="closeModal('quick-customer-modal')">
+                    Cancel
+                </button>
             </div>
         </form>
     </div>
@@ -322,6 +340,7 @@ async function completeSale() {
         });
 
         clearCart();
+        $('cust').value = '';
         $('disc').value = 0;
         $('order-ref').textContent = '#POS-' + Math.floor(100000 + Math.random() * 900000);
         renderGrid();
@@ -336,8 +355,10 @@ async function completeSale() {
     }
 }
 
+
 async function saveQuickCustomer(e) {
     e.preventDefault();
+
     const form = e.target;
     const formData = new FormData(form);
 
@@ -351,19 +372,55 @@ async function saveQuickCustomer(e) {
             body: formData
         });
 
-        if (res.ok) {
-            const result = await res.json().catch(() => ({}));
+        const result = await res.json();
+
+        if (res.ok && result.success) {
+
+            // Get newly added customer
+            const customer = result.customer;
+
+            // Get customer combo box
+            const customerSelect = $('cust');
+
+            // Create new option
+            const option = new Option(
+                customer.name + ' (' + (customer.phone || '') + ')',
+                customer.id
+            );
+
+            // Add to combo box
+            customerSelect.add(option);
+
+            // Automatically select newly added customer
+            customerSelect.value = customer.id;
+
+            // Close modal
             closeModal('quick-customer-modal');
+
+            // Reset form
             form.reset();
-            // Refresh customer select
-            window.location.reload();
+
+            alert('Customer added and selected successfully!');
+
         } else {
-            alert('Failed to save customer. Please check input values.');
+
+            let message = result.message || 'Failed to save customer.';
+
+            if (result.errors) {
+                message = Object.values(result.errors)
+                    .flat()
+                    .join('\n');
+            }
+
+            alert(message);
         }
+
     } catch (err) {
+        console.error(err);
         alert('Connection error while creating customer.');
     }
 }
+
 
 // Event Listeners
 $('q').addEventListener('input', renderGrid);
