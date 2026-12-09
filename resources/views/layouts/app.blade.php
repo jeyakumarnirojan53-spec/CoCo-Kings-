@@ -12,23 +12,40 @@
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+.lotus-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.lotus-logo img {
+    display: block;
+    width: 500px;
+    height: 180px;
+    object-fit: contain;
+    object-position: left center;
+    margin: 0;
+    padding: 0;
+}
+</style>
+
 </head>
 <body>
 <div class="app-layout">
     <!-- Top Bar -->
     <header class="topbar">
         <div class="topbar-brand">
-            <div class="lotus-logo">
-                <svg width="28" height="24" viewBox="0 0 100 85" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M50 0C50 25 30 45 10 50C30 55 45 70 50 85C55 70 70 55 90 50C70 45 50 25 50 0Z" fill="#D4AF37"/>
-                    <path d="M50 20C45 35 30 50 15 52C32 58 44 68 50 78C56 68 68 58 85 52C70 50 55 35 50 20Z" fill="#F4D068"/>
-                    <circle cx="50" cy="50" r="6" fill="#07152B"/>
-                </svg>
+          <div class="lotus-logo">
+        <img src="{{ asset('images/nexcore-logo.png') }}" alt="CoCo Kings Logo">
             </div>
-            <div>
-                <span class="brand-title">{{ strtoupper(\App\Models\Setting::get('shop_name','TEXTILE PALACE')) }}</span>
-                <span class="brand-subtitle">Fashion for Every Occasion</span>
-            </div>
+            <!-- <div>
+                <span class="brand-title">{{ strtoupper(\App\Models\Setting::get('shop_name','Nexcore Demo POS')) }}</span>
+                <span class="brand-subtitle">Smart POS & Inventory Management</span>
+            </div> -->
         </div>
         <div class="topbar-search">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>

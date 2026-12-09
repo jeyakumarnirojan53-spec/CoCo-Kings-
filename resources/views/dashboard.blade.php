@@ -1,8 +1,325 @@
 @extends('layouts.app')
 @section('title', 'Dashboard')
-
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 @section('content')
 <style>
+
+/* ===============================
+   RESPONSIVE DASHBOARD
+================================ */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.dashboard-container * {
+    box-sizing: border-box;
+}
+
+/* Welcome Banner */
+
+.welcome-banner {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(15, 42, 86, 0.45),
+            rgba(15, 42, 86, 0.55)
+        ),
+        url('https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1200&q=80')
+        center / cover no-repeat;
+
+    border-radius: 12px;
+    padding: 40px 30px;
+    color: #fff;
+    margin-bottom: 24px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.welcome-banner > div {
+    text-align: center;
+    max-width: 100%;
+}
+
+.welcome-banner h2 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(24px, 3vw, 38px) !important;
+    font-weight: 800 !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.welcome-banner p {
+    overflow-wrap: anywhere;
+}
+
+/* Dashboard Stats Cards */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.dashboard-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+    width: 100%;
+}
+
+.dashboard-card > div {
+    min-width: 0;
+}
+
+.dashboard-card small {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-card div[style*="font-size: 22px"] {
+    overflow-wrap: anywhere;
+}
+
+/* Main Grid */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.main-grid > * {
+    min-width: 0;
+}
+
+/* Sales Chart */
+
+#salesOverviewChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.main-grid .dashboard-card canvas {
+    max-width: 100%;
+}
+
+/* Promo Card */
+
+.promo-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.7)
+        ),
+        url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80')
+        center / cover no-repeat;
+
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+    min-height: 220px;
+    width: 100%;
+}
+
+.promo-card h3 {
+    overflow-wrap: anywhere;
+}
+
+/* Recent Orders */
+
+.dashboard-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dashboard-container th,
+.dashboard-container td {
+    white-space: nowrap;
+}
+
+.dashboard-container table tbody tr:hover {
+    background: #fff7f9;
+    transition: background 0.2s ease;
+}
+
+/* ===============================
+   LARGE TABLET
+================================ */
+
+@media (max-width: 1200px) {
+
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .promo-card {
+        min-height: 250px;
+    }
+
+    .welcome-banner {
+        padding: 32px 24px;
+    }
+}
+
+/* ===============================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        padding: 0;
+    }
+
+    .welcome-banner {
+        padding: 28px 18px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 27px !important;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-card {
+        padding: 16px;
+        border-radius: 10px;
+    }
+
+    .main-grid {
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .promo-card {
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .main-grid .dashboard-card {
+        overflow: hidden;
+    }
+
+    .main-grid .dashboard-card > div:last-child {
+        height: 220px !important;
+    }
+}
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+    .welcome-banner {
+        padding: 24px 12px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 23px !important;
+        letter-spacing: 0 !important;
+    }
+
+    .welcome-banner p:first-child {
+        font-size: 10px !important;
+        letter-spacing: 2px !important;
+    }
+
+    .welcome-banner p:last-child {
+        font-size: 10px !important;
+        letter-spacing: 1px !important;
+    }
+
+    .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .dashboard-card {
+        padding: 15px;
+    }
+
+    .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .main-grid .dashboard-card {
+        padding: 15px;
+    }
+
+    .main-grid .dashboard-card > div:first-child {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .main-grid .dashboard-card > div:last-child {
+        height: 200px !important;
+    }
+
+    .promo-card {
+        min-height: 200px;
+        padding: 18px;
+    }
+
+    .dashboard-container table {
+        min-width: 550px;
+    }
+
+    .dashboard-container th,
+    .dashboard-container td {
+        padding: 10px 12px !important;
+        font-size: 12px;
+    }
+}
+
+/* ===============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 360px) {
+
+    .welcome-banner h2 {
+        font-size: 20px !important;
+    }
+
+    .dashboard-card {
+        padding: 12px;
+    }
+
+    .promo-card {
+        padding: 15px;
+    }
+}
+
     /* Responsive Dashboard Container */
    .dashboard-container {
         width: 100%;
@@ -157,12 +474,12 @@
             </div>
         </div>
 
-        <div class="promo-card">
+        <!-- <div class="promo-card">
             <h3 style="font-family: serif; font-style: italic; font-size: 20px; margin: 0 0 4px 0;">Premium Quality</h3>
             <p style="text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; color: var(--gold, #D4AF37); margin-bottom: 10px; font-weight: 600;">Fabrics</p>
             <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.4;">For Every Style, For Every Story.</p>
             <a href="{{ route('pos') }}" style="background: transparent; border: 1px solid var(--gold, #D4AF37); color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 11px; text-decoration: none; width: fit-content; font-weight: 500;">Explore Products &rarr;</a>
-        </div>
+        </div> -->
     </div>
 
     <!-- Recent Orders Table Section -->

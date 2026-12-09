@@ -5,15 +5,46 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 class PosController extends Controller
 {
-    public function index()
-    {
-        return view('pos.index', [
-            'products' => Product::with('category')->where('status', 'active')->orderBy('name')->get()
-                ->map(fn($p) => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'price' => (float)$p->selling_price, 'stock' => $p->stock, 'cat' => $p->category_id, 'emoji' => $p->emoji ?: '🧵']),
-            'categories' => Category::orderBy('name')->get(), 'customers' => Customer::where('status', 'active')->orderBy('name')->get(['id', 'name', 'phone']),
-            'taxPct' => (float)Setting::get('tax_pct', 0),
-        ]);
-    }
+    // public function index()
+    // {
+    //     return view('pos.index', [
+    //         'products' => Product::with('category')->where('status', 'active')->orderBy('name')->get()
+    //             ->map(fn($p) => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'price' => (float)$p->selling_price, 'stock' => $p->stock, 'cat' => $p->category_id, 'emoji' => $p->emoji ?: '🧵']),
+    //         'categories' => Category::orderBy('name')->get(), 'customers' => Customer::where('status', 'active')->orderBy('name')->get(['id', 'name', 'phone']),
+    //         'taxPct' => (float)Setting::get('tax_pct', 0),
+    //     ]);
+    // }
+
+
+
+
+public function index()
+{
+    return view('pos.index', [
+        'products' => Product::with('category')
+            ->where('status', 'active')
+            ->orderBy('name')
+            ->get()
+            ->map(fn($p) => [
+                'id' => $p->id,
+                'code' => $p->code,
+                'name' => $p->name,
+                'price' => (float) $p->selling_price,
+                'stock' => $p->stock,
+                'cat' => $p->category_id,
+                'image' => $p->image,
+            ]),
+
+        'categories' => Category::orderBy('name')->get(),
+
+        'customers' => Customer::where('status', 'active')
+            ->orderBy('name')
+            ->get(['id', 'name', 'phone']),
+
+        'taxPct' => (float) Setting::get('tax_pct', 0),
+    ]);
+}
+
     public function store(Request $r)
     {
         $d = $r->validate(['items' => 'required|array|min:1', 'items.*.id' => 'required|exists:products,id', 'items.*.qty' => 'required|integer|min:1',

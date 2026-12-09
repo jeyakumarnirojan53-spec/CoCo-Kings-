@@ -56,13 +56,25 @@
         <tbody>
             @forelse($products as $p)
                 <tr>
-                    <td style="font-size:22px; text-align:center;">
+                    <!-- <td style="font-size:22px; text-align:center;">
                         @if($p->image)
                             <img src="{{ $p->image }}" style="width:32px; height:32px; border-radius:6px; object-fit:cover;">
                         @else
                             {{ $p->emoji ?: '🛍️' }}
                         @endif
-                    </td>
+                    </td> -->
+<td style="font-size:22px; text-align:center;">
+    @if($p->image)
+        <img src="{{ asset(ltrim($p->image, '/')) }}"
+     alt="{{ $p->name }}"
+     style="width:40px;
+            height:40px;
+            border-radius:6px;
+            object-fit:cover;">
+    @else
+        {{ $p->emoji ?: '🛍️' }}
+    @endif
+</td>
                     <td>
                         <b>{{ $p->name }}</b>
                         @if($p->brand)
@@ -155,10 +167,10 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="f-group">
+                <!-- <div class="f-group">
                     <label>Brand</label>
                     <input name="brand">
-                </div>
+                </div> -->
             </div>
 
             <div class="two-col">
@@ -172,27 +184,27 @@
                 </div>
             </div>
 
-            <div class="two-col">
+             <div class="two-col">
                 <div class="f-group">
-                    <label>Unit</label>
-                    <select name="unit">
-                        <option value="Pcs">Pcs</option>
-                        <option value="Metre">Metre</option>
-                        <option value="Yard">Yard</option>
-                        <option value="Roll">Roll</option>
-                    </select>
-                </div>
-                <div class="f-group">
-                    <label>Reorder Level *</label>
-                    <input name="reorder_level" type="number" required>
-                </div>
-            </div>
+    <label>Unit of Measure *</label>
+    <select name="unit" required>
+        <option value="Pcs" selected>Pieces (Pcs)</option>
+        <option value="Slice">Slice</option>
+        <option value="Box">Box</option>
+        <option value="Packet">Packet</option>
+        <option value="Kg">Kilogram (Kg)</option>
+        <option value="Gram">Gram (g)</option>
+        <option value="Cup">Cup</option>
+        <option value="Bottle">Bottle</option>
+        <option value="Dozen">Dozen</option>
+    </select>
+</div>
 
             <div class="two-col">
-                <div class="f-group">
+                <!-- <div class="f-group">
                     <label>Emoji Icon</label>
                     <input name="emoji" maxlength="8">
-                </div>
+                </div> -->
                 <div class="f-group">
                     <label>Status</label>
                     <select name="status">

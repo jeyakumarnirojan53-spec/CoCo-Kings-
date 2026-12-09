@@ -23,20 +23,42 @@
 
             <div class="f-group">
                 <label>Product Name *</label>
-                <input name="name" value="{{ old('name') }}" required placeholder="e.g. Cotton Saree">
+                <input name="name" value="{{ old('name') }}" required placeholder="e.g. cake">
             </div>
 
             <div class="f-group">
                 <label>Category *</label>
-                <select name="category_id" required>
-                    <option value="">Select Category</option>
-                    @foreach($categories as $c)
-                        <option value="{{ $c->id }}" @selected(old('category_id') == $c->id)>{{ $c->name }}</option>
-                    @endforeach
-                </select>
+                <div style="display:flex; align-items:stretch; gap:8px;">
+                    <select name="category_id" required style="flex:1; min-width:0;">
+                        <option value="">Select Category</option>
+                        @foreach($categories as $c)
+                            <option value="{{ $c->id }}" @selected(old('category_id') == $c->id)>
+                                {{ $c->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <!-- Add Category Button -->
+                    <button type="button"
+                            class="btn btn-gold"
+                            onclick="openModal('addCategoryModal')"
+                            title="Add New Category"
+                            aria-label="Add New Category"
+                            style="width:44px; min-width:44px; padding:0; display:flex; align-items:center; justify-content:center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"></path>
+                            <path d="M5 12h14"></path>
+                        </svg>
+                    </button>
+                </div>
+                <small style="color:var(--text-muted); font-size:11px;">
+                    Click + to add a new category.
+                </small>
             </div>
 
-            <div class="f-group">
+            <!-- <div class="f-group">
                 <label>Brand</label>
                 <select name="brand">
                     <option value="Textile Palace Heritage">Textile Palace Heritage</option>
@@ -46,7 +68,7 @@
                     <option value="Ramraj Cotton">Ramraj Cotton</option>
                     <option value="Other">Other</option>
                 </select>
-            </div>
+            </div> -->
 
             <div class="f-group">
                 <label>Description</label>
@@ -58,7 +80,7 @@
                 <div class="image-upload-box" onclick="document.getElementById('product-image-file').click()">
                     <input type="file" name="image" id="product-image-file" accept="image/*" style="display:none;" onchange="previewImage(event)">
                     <div id="image-upload-content" style="display:flex; align-items:center; gap:14px;">
-                        <div style="font-size:32px;">🥻</div>
+                        
                         <div style="text-align:left;">
                             <div style="font-weight:600; font-size:13px; color:var(--navy-header);">Click to upload image</div>
                             <div style="font-size:11px; color:var(--text-muted);">or drag and drop PNG, JPG, WEBP</div>
@@ -92,14 +114,19 @@
 
             <div class="two-col">
                 <div class="f-group">
-                    <label>Unit of Measure *</label>
-                    <select name="unit">
-                        <option value="Pcs" selected>Pcs</option>
-                        <option value="Metre">Metre</option>
-                        <option value="Yard">Yard</option>
-                        <option value="Roll">Roll</option>
-                    </select>
-                </div>
+    <label>Unit of Measure *</label>
+    <select name="unit" required>
+        <option value="Pcs" selected>Pieces (Pcs)</option>
+        <option value="Slice">Slice</option>
+        <option value="Box">Box</option>
+        <option value="Packet">Packet</option>
+        <option value="Kg">Kilogram (Kg)</option>
+        <option value="Gram">Gram (g)</option>
+        <option value="Cup">Cup</option>
+        <option value="Bottle">Bottle</option>
+        <option value="Dozen">Dozen</option>
+    </select>
+</div>
                 <div class="f-group">
                     <label>Status *</label>
                     <select name="status">
@@ -131,10 +158,10 @@
                 </div>
             </div>
 
-            <div class="f-group">
+            <!-- <div class="f-group">
                 <label>Quick Emoji Icon</label>
                 <input name="emoji" maxlength="8" value="{{ old('emoji', '🥻') }}" placeholder="🥻, 👔, 👗, 👖, 👶">
-            </div>
+            </div> -->
 
             <div class="row" style="margin-top:24px; justify-content:flex-end;">
                 <a href="{{ route('products.index') }}" class="btn btn-ghost">Cancel</a>
@@ -145,6 +172,34 @@
         </div>
     </div>
 </form>
+
+<!-- Add Category Modal (kept outside the product form to avoid nested forms) -->
+<div class="modal" id="addCategoryModal">
+    <div class="modal-box" style="max-width:420px;">
+        <div class="modal-header">
+            <h3>Add New Category</h3>
+            <button type="button" class="close-btn" onclick="closeModal('addCategoryModal')">&times;</button>
+        </div>
+
+        <form method="POST" action="{{ route('categories.store') }}">
+            @csrf
+            <div class="f-group">
+                <label>Category Name *</label>
+                <input type="text" name="name" required maxlength="100"
+                       placeholder="Enter category name" autocomplete="off">
+            </div>
+
+            <div class="row" style="margin-top:18px; justify-content:flex-end;">
+                <button type="button" class="btn btn-ghost" onclick="closeModal('addCategoryModal')">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-gold">
+                    + Add Category
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <script>
 function generateNewBarcode() {

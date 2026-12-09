@@ -174,31 +174,124 @@ let activePaymentMethod = 'cash';
 const $ = id => document.getElementById(id);
 const formatMoney = n => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+// function renderGrid() {
+//     const query = $('q').value.toLowerCase().trim();
+//     const container = $('prods-grid');
+
+//     const filtered = P.filter(p => {
+//         const matchCat = !activeCategory || p.cat == activeCategory;
+//         const matchQuery = !query || p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query);
+//         return matchCat && matchQuery;
+//     });
+
+//     if (filtered.length === 0) {
+//         container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#94A3B8;">No products found matching your search.</div>';
+//         return;
+//     }
+
+//     container.innerHTML = filtered.map(p => `
+//         <div class="prod-card ${p.stock <= 0 ? 'out-stock' : ''}" onclick="addToCart(${p.id})">
+//             <div class="prod-icon">${p.emoji || '🛍️'}</div>
+//             <div class="prod-name" title="${p.name}">${p.name}</div>
+//             <div class="prod-code">${p.code}</div>
+//             <div class="prod-price">Rs. ${formatMoney(p.price)}</div>
+//             <div class="prod-stock">${p.stock <= 0 ? '<span style="color:var(--danger)">Out of Stock</span>' : 'Stock: ' + p.stock}</div>
+//         </div>
+//     `).join('');
+// }
+
+
 function renderGrid() {
     const query = $('q').value.toLowerCase().trim();
     const container = $('prods-grid');
 
     const filtered = P.filter(p => {
         const matchCat = !activeCategory || p.cat == activeCategory;
-        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query);
+
+        const matchQuery = !query ||
+            p.name.toLowerCase().includes(query) ||
+            p.code.toLowerCase().includes(query);
+
         return matchCat && matchQuery;
     });
 
     if (filtered.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#94A3B8;">No products found matching your search.</div>';
+        container.innerHTML = `
+            <div style="
+                grid-column: 1 / -1;
+                text-align: center;
+                padding: 40px;
+                color: #94A3B8;
+            ">
+                No products found matching your search.
+            </div>
+        `;
         return;
     }
 
-    container.innerHTML = filtered.map(p => `
-        <div class="prod-card ${p.stock <= 0 ? 'out-stock' : ''}" onclick="addToCart(${p.id})">
-            <div class="prod-icon">${p.emoji || '🛍️'}</div>
-            <div class="prod-name" title="${p.name}">${p.name}</div>
-            <div class="prod-code">${p.code}</div>
-            <div class="prod-price">Rs. ${formatMoney(p.price)}</div>
-            <div class="prod-stock">${p.stock <= 0 ? '<span style="color:var(--danger)">Out of Stock</span>' : 'Stock: ' + p.stock}</div>
-        </div>
-    `).join('');
+    container.innerHTML = filtered.map(p => {
+
+        // Database image path
+        let imageUrl = '';
+
+        if (p.image) {
+            imageUrl = String(p.image).trim();
+
+            if (
+                !imageUrl.startsWith('http://') &&
+                !imageUrl.startsWith('https://') &&
+                !imageUrl.startsWith('/')
+            ) {
+                imageUrl = imageUrl.startsWith('storage/')
+                    ? '/' + imageUrl
+                    : '/storage/' + imageUrl;
+            }
+        }
+
+        return `
+            <div class="prod-card ${p.stock <= 0 ? 'out-stock' : ''}"
+                 onclick="addToCart(${p.id})">
+
+                <div class="prod-image-box">
+                    ${
+                        imageUrl
+                        ? `<img
+                                src="${imageUrl}"
+                                class="prod-image"
+                                alt="${p.name}"
+                                onerror="this.style.display='none'; console.error('Image not found:', this.src);"
+                           >`
+                        : ''
+                    }
+                </div>
+
+                <div class="prod-name" title="${p.name}">
+                    ${p.name}
+                </div>
+
+                <div class="prod-code">
+                    ${p.code}
+                </div>
+
+                <div class="prod-price">
+                    Rs. ${formatMoney(p.price)}
+                </div>
+
+                <div class="prod-stock">
+                    ${
+                        p.stock <= 0
+                        ? '<span style="color:var(--danger)">Out of Stock</span>'
+                        : 'Stock: ' + p.stock
+                    }
+                </div>
+
+            </div>
+        `;
+    }).join('');
 }
+
+
+
 
 function addToCart(id) {
     const p = P.find(x => x.id == id);
